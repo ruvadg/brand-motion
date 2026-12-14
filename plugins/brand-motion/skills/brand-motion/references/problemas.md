@@ -4,6 +4,7 @@
 
 | Síntoma | Causa | Qué hacer |
 |---|---|---|
+| `python` no se reconoce, o en Windows abre la Microsoft Store | El equipo no tiene Python | Corre el preparador, que no necesita Python: `powershell -NoProfile -ExecutionPolicy Bypass -File "RUTA/scripts/preparar.ps1"` en Windows o `sh "RUTA/scripts/preparar.sh"` en macOS y Linux. Después usa la ruta que imprime (`PYTHON=...`, guardada en `~/.brand-motion/python.txt`) en lugar de `python` |
 | `doctor` dice que falta Node aunque está instalado | Es una versión menor a 22 | `python BM instalar --si` deja un Node 22 propio en `~/.brand-motion` sin tocar el del sistema |
 | Tras `winget install`, sigue "no está" | La terminal no ha recargado el PATH | Vuelve a correr `doctor`; `bm.py` ya busca en las carpetas de winget. Si persiste, `instalar --si --sin-sistema` |
 | `npm install ffmpeg-static` falla | Red con proxy o registro bloqueado | Instala FFmpeg con el gestor del sistema o descárgalo de ffmpeg.org y ponlo en el PATH |

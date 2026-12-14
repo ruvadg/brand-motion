@@ -48,7 +48,7 @@ def validar():
                 errores.append(f"SKILL.md menciona {ref} y no existe")
         palabras = len(re.sub(r"---\n.*?\n---\n", "", txt, flags=re.S).split())
         print(f"SKILL.md: {palabras} palabras")
-    for f in ("scripts/bm.py", "assets/motor/film.js", "assets/motor/film.css", "assets/ejemplo/marca.json", "assets/ejemplo/logo/orbita.svg"):
+    for f in ("scripts/bm.py", "scripts/preparar.ps1", "scripts/preparar.sh", "assets/motor/film.js", "assets/motor/film.css", "assets/ejemplo/marca.json", "assets/ejemplo/logo/orbita.svg"):
         if not (SKILL / f).exists():
             errores.append(f"falta {f}")
     return errores

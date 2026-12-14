@@ -13,6 +13,8 @@ Convierte la identidad de una marca en un video de motion graphics. Tú diriges;
 python BM <comando> ...        (en macOS y Linux: python3)
 ```
 
+Si el equipo no tiene Python, no se lo pidas al usuario: el paso 0 lo instala. Pon las rutas entre comillas cuando lleven espacios.
+
 No llames a `npx hyperframes` directamente: `bm.py` fija la versión probada, apaga la telemetría y encuentra las herramientas instaladas sin administrador.
 
 ## Flujo
@@ -20,6 +22,19 @@ No llames a `npx hyperframes` directamente: `bm.py` fija la versión probada, ap
 Sigue los pasos en orden. Los tres puntos de aprobación (marcados ✋) no se saltan: ahorran renders y créditos.
 
 ### 0. Preparar el equipo
+
+Primero comprueba que hay Python 3.9 o superior: `python --version` (macOS y Linux: `python3 --version`; Windows, además: `py -3 --version`).
+
+**Si no hay Python** (no responde, es más viejo o en Windows solo abre la Microsoft Store), no le pidas al usuario que lo instale. Dile en una línea que vas a preparar el equipo (un Python portátil dentro de `~/.brand-motion`, Node, FFmpeg, HyperFrames y su Chrome; nada pide administrador) y corre el preparador, que no necesita Python. Está junto a `bm.py`:
+
+```
+powershell -NoProfile -ExecutionPolicy Bypass -File "RUTA/scripts/preparar.ps1"     (Windows)
+sh "RUTA/scripts/preparar.sh"                                                       (macOS y Linux)
+```
+
+Busca un Python que sirva; si no lo hay, baja uno verificado, y después corre `instalar --si`. Al terminar imprime `PYTHON=<ruta>` y la guarda en `~/.brand-motion/python.txt`. **Usa esa ruta completa en lugar de `python` en todos los comandos `BM`**, en esta sesión y en las siguientes (lee `python.txt` cuando `python` no responda). Detalles: `references/instalacion.md`.
+
+**Si ya hay Python:**
 
 ```
 python BM doctor

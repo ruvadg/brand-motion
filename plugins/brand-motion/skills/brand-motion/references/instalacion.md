@@ -4,13 +4,33 @@
 
 | Programa | Para qué | Versión |
 |---|---|---|
-| Python | ejecutar `bm.py` (solo biblioteca estándar, sin `pip install`) | 3.9 o superior |
+| Python | ejecutar `bm.py` (solo biblioteca estándar, sin `pip install`). Si falta, lo instala el preparador (abajo) | 3.9 o superior |
 | Node.js con npm/npx | ejecutar HyperFrames | 22 o superior |
 | FFmpeg y FFprobe | codificar video, medir imágenes, mezclar sonido | 5 o superior |
 | HyperFrames | motor de render (se baja con `npx`, versión fijada en `scripts/bmlib/util.py`) | la fijada |
 | Chrome sin cabeza | lo descarga HyperFrames en su caché | el que pida HyperFrames |
 
 Espacio: unos 600 MB entre Chrome, Node y cachés, más los renders.
+
+## Si el equipo no tiene Python
+
+`bm.py` es Python, así que no puede instalarse a sí mismo. Para eso está el preparador, que corre con lo que el sistema ya trae:
+
+```
+powershell -NoProfile -ExecutionPolicy Bypass -File "RUTA/scripts/preparar.ps1"     (Windows)
+sh "RUTA/scripts/preparar.sh"                                                       (macOS y Linux)
+```
+
+1. Busca un Python 3.9 o superior ya instalado (en Windows descarta el atajo de la Microsoft Store; en macOS, el señuelo `/usr/bin/python3` cuando no están las herramientas de Xcode).
+2. Si no hay, baja uno portátil a `~/.brand-motion/python`, sin instalador, sin administrador y sin tocar el PATH ni el registro:
+   - **Windows**: el paquete oficial "embeddable" de python.org. Comprueba la suma SHA-256 y que `python.exe` lleve la firma digital de la Python Software Foundation.
+   - **macOS y Linux**: la compilación portátil de [python-build-standalone](https://github.com/astral-sh/python-build-standalone) (la que usa `uv`), con su suma SHA-256 comprobada. python.org no publica un Python que se instale sin contraseña en estos sistemas.
+3. Guarda la ruta en `~/.brand-motion/python.txt` e imprime `PYTHON=<ruta>`.
+4. Corre `bm.py instalar --si` con ese Python.
+
+Opciones: `-SoloPython` / `--solo-python` se detiene tras el paso 3; `-Forzar` / `--forzar` ignora los Python del sistema e instala el portátil.
+
+Después, llama a `bm.py` con esa ruta completa: el `python` del sistema sigue sin existir. El Python portátil de Windows no trae `pip`; al motor no le hace falta, pero `scripts/extras/texto_a_curvas.py` (que usa fontTools) necesita un Python completo.
 
 ## Un comando
 
@@ -50,7 +70,7 @@ Nada de esto modifica el PATH del sistema: `bm.py` añade sus carpetas solo para
 
 - HyperFrames trae telemetría de uso: `bm.py` la apaga en cada llamada (`HYPERFRAMES_NO_TELEMETRY=1`, `DO_NOT_TRACK=1`) e `instalar` la desactiva de forma persistente.
 - No se instalan las skills de HeyGen ni se inicia sesión en ningún servicio. El render es local.
-- Lo único que sale a la red: las descargas de instalación (nodejs.org, npm, jsDelivr, el Chrome de HyperFrames) y, si se usa, `bm.py fuente` (Fontsource). El logo, las imágenes y los videos de la marca no salen de la máquina.
+- Lo único que sale a la red: las descargas de instalación (nodejs.org, npm, jsDelivr, el Chrome de HyperFrames y, si faltaba Python, python.org o GitHub) y, si se usa, `bm.py fuente` (Fontsource). El logo, las imágenes y los videos de la marca no salen de la máquina.
 
 ## Actualizar HyperFrames
 
@@ -58,4 +78,4 @@ La versión está fijada para que un proyecto se vea igual meses después. Para 
 
 ## Desinstalar
 
-Borra `~/.brand-motion` y, si quieres, la caché de Chrome de HyperFrames (`~/.cache/hyperframes`). Node y FFmpeg instalados con winget, brew o apt se quitan con su propio gestor.
+Borra `~/.brand-motion` (ahí está también el Python portátil, si se instaló) y, si quieres, la caché de Chrome de HyperFrames (`~/.cache/hyperframes`). Node y FFmpeg instalados con winget, brew o apt se quitan con su propio gestor.

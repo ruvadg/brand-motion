@@ -13,7 +13,7 @@ Le das al agente el logo en SVG, la paleta, las tipografías y las imágenes de 
    /plugin install brand-motion@ruva-brand-motion
    ```
 
-2. **Prepara tu computadora.** Pídele a Claude: *"Prepara mi equipo para brand-motion y haz la prueba."* Claude revisa qué falta, te dice qué va a instalar (Node.js, FFmpeg, HyperFrames y su Chrome) y renderiza 5 segundos de la marca de ejemplo para confirmar que todo funciona. Lo único que debe existir antes es **Python 3.9 o superior** ([python.org](https://www.python.org/downloads/)).
+2. **Prepara tu computadora.** Pídele a Claude: *"Prepara mi equipo para brand-motion y haz la prueba."* Claude revisa qué falta, te dice qué va a instalar (Python si no lo tienes, Node.js, FFmpeg, HyperFrames y su Chrome) y renderiza 5 segundos de la marca de ejemplo para confirmar que todo funciona. No tienes que instalar nada a mano ni dar permisos de administrador.
 
 3. **Pide tu video.** Junta en una carpeta el logo en SVG, la paleta, las tipografías y los mockups, y escribe:
 
@@ -110,7 +110,16 @@ python3 .agents/skills/brand-motion/scripts/bm.py instalar --si
 
 ## Programas que necesita
 
-Python 3.9+, Node.js 22+, FFmpeg y HyperFrames con su Chrome sin cabeza. No hay que instalarlos a mano:
+Python 3.9+, Node.js 22+, FFmpeg y HyperFrames con su Chrome sin cabeza. No hay que instalarlos a mano: el agente lo hace al preparar el equipo.
+
+**Si el equipo no tiene Python**, el preparador lo instala (un Python portátil y verificado dentro de `~/.brand-motion`, sin administrador) y después instala todo lo demás:
+
+```
+powershell -NoProfile -ExecutionPolicy Bypass -File "plugins/brand-motion/skills/brand-motion/scripts/preparar.ps1"     (Windows)
+sh plugins/brand-motion/skills/brand-motion/scripts/preparar.sh                                                         (macOS y Linux)
+```
+
+Si ya hay Python:
 
 ```
 python plugins/brand-motion/skills/brand-motion/scripts/bm.py doctor
@@ -118,7 +127,7 @@ python plugins/brand-motion/skills/brand-motion/scripts/bm.py instalar --si
 python plugins/brand-motion/skills/brand-motion/scripts/bm.py prueba
 ```
 
-`instalar` usa winget (Windows), Homebrew (macOS) o apt (Linux) cuando existen; sin permisos de administrador deja Node y FFmpeg en `~/.brand-motion`. `prueba` construye y renderiza 5 segundos del ejemplo incluido para confirmar que la máquina está lista. Lo único que el agente no puede instalar es Python.
+`instalar` usa winget (Windows), Homebrew (macOS) o apt (Linux) cuando existen; sin permisos de administrador deja Node y FFmpeg en `~/.brand-motion`. `prueba` construye y renderiza 5 segundos del ejemplo incluido para confirmar que la máquina está lista.
 
 ## Usarlo
 
@@ -128,6 +137,10 @@ Con el plugin instalado, pídele al agente algo como:
 
 El agente revisa el equipo, lee el logo, te propone el guion, construye, te enseña capturas, renderiza y monta el sonido. Te pide aprobación en tres momentos: guion, borrador y sonido.
 
+## Novedades de la versión 1.2.0
+
+- **El plugin instala Python cuando falta.** Ya no hay que instalar nada a mano antes de empezar: un preparador (`preparar.ps1` en Windows, `preparar.sh` en macOS y Linux) busca Python y, si no está, baja uno portátil y verificado a `~/.brand-motion`, sin permisos de administrador.
+
 ## Novedades de la versión 1.1.0
 
 - **`suavizado`** en la construcción en línea del logo: cada paso acelera y frena, para una construcción más ágil sin perder lectura.
@@ -135,7 +148,9 @@ El agente revisa el equipo, lee el logo, te propone el guion, construye, te ense
 - **Escena `libre`**: un lienzo vacío con fondo y duración propios para animar a mano desde `extra.js`.
 - Corregido: sin música, el video final se cortaba en el último efecto de sonido y perdía el cierre.
 
-## Estado de las pruebas (versión 1.1.0)
+## Estado de las pruebas (versión 1.2.0)
+
+- Preparador sin Python: probado en Windows 11 simulando un equipo que solo tiene el atajo de la Microsoft Store. Instaló el Python portátil, preparó lo demás, renderizó la prueba, bajó una fuente y mezcló sonido con ese Python; una descarga con la suma alterada se rechazó. El preparador de macOS y Linux **no se ha ejecutado** en esos sistemas: solo se revisó su sintaxis y que los paquetes y sus sumas existan.
 
 - Probado de punta a punta en Windows 11 con cuatro marcas distintas (horizontal oscuro con diagonal; el mismo en versión apilada, con el nombre en dos renglones; redondo apilado sobre fondo claro; escudo lúdico con la personalidad juguetona, entregado en 4K): revisión de HyperFrames sin errores, render y mezcla de sonido.
 - Prueba a ciegas: un agente sin contexto previo, solo con esta skill, llevó una marca de cero a un borrador renderizado sin que fallara ningún comando. Los defectos que encontró (nombres en dos renglones, primer cuadro vacío, sugerencia de isotipo en logos apilados, huecos en las instrucciones) están corregidos en esta versión; la prueba a ciegas no se repitió después de corregir.
@@ -145,6 +160,7 @@ El agente revisa el equipo, lee el logo, te propone el guion, construye, te ense
 
 ## Créditos y licencias
 
+- Python portátil, solo si el equipo no tiene Python: en Windows el paquete oficial de [python.org](https://www.python.org/) (licencia PSF); en macOS y Linux la compilación de [python-build-standalone](https://github.com/astral-sh/python-build-standalone). Se descargan al preparar el equipo; no van dentro del plugin.
 - Render: [HyperFrames](https://github.com/heygen-com/hyperframes) (Apache-2.0) y GSAP, que se descargan al instalar; no van dentro del plugin.
 - El ejemplo usa la fuente Space Grotesk (SIL Open Font License; ver `assets/ejemplo/fuentes/OFL.txt`).
 - Los efectos de sonido se sintetizan en la máquina; no hay audio de terceros.
