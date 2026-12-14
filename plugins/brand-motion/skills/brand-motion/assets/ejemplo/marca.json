@@ -1,0 +1,32 @@
+{
+  "marca": "Órbita",
+  "idioma": "es",
+  "logo": { "svg": "logo/orbita.svg", "isotipo": [0, 1], "letras": [2, 3, 4, 5, 6], "extras": [] },
+  "colores": [
+    { "nombre": "Crema", "rol": "Fondo", "hex": "#FFF7EC" },
+    { "nombre": "Arena", "rol": "Suave", "hex": "#F3E3CF" },
+    { "nombre": "Ámbar", "rol": "Secundario", "hex": "#FFB23F" },
+    { "nombre": "Coral Órbita", "rol": "Primario", "hex": "#FF5A36" },
+    { "nombre": "Carbón", "rol": "Texto", "hex": "#1B1410" }
+  ],
+  "papeles": { "fondo": "Crema", "texto": "Carbón", "primario": "Coral Órbita", "secundario": "Ámbar", "suave": "Arena" },
+  "fuentes": {
+    "titulos": {
+      "familia": "Space Grotesk",
+      "archivos": {
+        "300": "fuentes/space-grotesk-300.woff2",
+        "500": "fuentes/space-grotesk-500.woff2",
+        "700": "fuentes/space-grotesk-700.woff2"
+      }
+    }
+  },
+  "firma": { "tipo": "circulo" },
+  "escenas": [
+    { "tipo": "logo" },
+    { "tipo": "paleta" },
+    { "tipo": "tipografia", "texto": "Una grotesca con carácter técnico y curvas amables." },
+    { "tipo": "ventanas", "titulares": ["GIRA", "A TU", "~RITMO"], "pie": "Café de especialidad, tostado cada semana." },
+    { "tipo": "frase", "texto": "Todo gira alrededor del *café.*", "sub": "Órbita · tostadores" },
+    { "tipo": "cierre", "texto": "orbita.cafe", "color": "original" }
+  ]
+}

@@ -1,0 +1,86 @@
+/* Personalidad «juguetón»: trazos gruesos, anclas redondas, cartas, mosaico de íconos y confeti. */
+
+/* ---------- mesa de trabajo del logo: menos plano técnico, más juego */
+.es-jugueton .lg-stroke { stroke-width: calc(3.5px * var(--inv)); stroke-linecap: round; }
+.es-jugueton .lg-an { rx: 50%; ry: 50%; fill: var(--primario); stroke: var(--papel, var(--fondo)); stroke-width: calc(2.5px * var(--inv)); }
+.es-jugueton .lg-hd line { stroke: var(--secundario); stroke-width: calc(2px * var(--inv)); }
+.es-jugueton .lg-hd circle { fill: var(--secundario); }
+.es-jugueton .lg-guide { display: none; }
+.es-jugueton .hud-tr, .es-jugueton .hud-br { display: none; }
+.es-jugueton .hud-tl { color: var(--tinta, var(--texto)); opacity: 0.7; }
+.es-jugueton .hud-step { left: 96px; bottom: 72px; padding: 13px 24px 12px; border-radius: 999px; background: var(--primario);
+  color: var(--papel, var(--fondo)); font-size: 18px; letter-spacing: 0.12em; }
+.es-jugueton .hud-step b { color: inherit; opacity: 0.65; }
+.ico { display: block; overflow: visible; }
+
+/* ---------- paleta: cartas de dos caras */
+.pj { position: absolute; perspective: 1500px; }
+.pj-flip { position: absolute; inset: 0; transform-style: preserve-3d; }
+.pj-cara { position: absolute; inset: 0; border-radius: 30px; border: 3px solid; backface-visibility: hidden; overflow: hidden;
+  box-shadow: 0 22px 0 rgba(0, 0, 0, 0.16), 0 36px 60px rgba(0, 0, 0, 0.26); }
+.pj-dorso { transform: rotateY(180deg); display: grid; place-items: center; }
+.pj-marco { position: absolute; inset: 16px; border: 2px solid; border-radius: 18px; }
+.pj-role { position: absolute; left: 28px; top: 30px; font-family: var(--f-txt), sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
+.pj-ico { position: absolute; left: 0; right: 0; top: 96px; display: grid; place-items: center; }
+.pj-name { position: absolute; left: 28px; right: 14px; bottom: 138px; line-height: 1; }
+.pj-code { position: absolute; left: 28px; bottom: 32px; font-weight: 600; font-size: 15px; line-height: 1.7; letter-spacing: 0.08em; white-space: nowrap; }
+
+/* ---------- paleta en franjas a todo lo alto */
+.pf { position: absolute; }
+.pf-in { position: absolute; left: 0; right: 0; }
+.pf-num { position: absolute; top: 76px; font-size: 132px; line-height: 1; }
+.pf-role { position: absolute; top: 226px; font-family: var(--f-txt), sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; }
+.pf-name { position: absolute; right: 14px; bottom: 196px; line-height: 1; }
+.pf-code { position: absolute; bottom: 84px; font-weight: 600; font-size: 17px; line-height: 1.7; letter-spacing: 0.08em; white-space: nowrap; }
+
+/* ---------- patrón de íconos */
+.pt-fila { position: absolute; }
+.pt { position: absolute; top: 0; display: grid; place-items: center; }
+
+/* ---------- tipografía */
+.es-jugueton .ty-aa-m { overflow: visible; }
+
+/* ---------- versiones del logo */
+.es-jugueton .vs-celda { border-width: 3px; border-radius: 34px; }
+
+/* ---------- mockups: cartas premium que se desbloquean */
+.pr-rayos { position: absolute; left: -540px; top: -960px; width: 3000px; height: 3000px;
+  background: repeating-conic-gradient(from 0deg, var(--r1) 0deg 9deg, var(--r2) 9deg 18deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, #000 22%, transparent 62%); mask-image: radial-gradient(circle, #000 0%, #000 22%, transparent 62%); }
+.pr-halo { position: absolute; left: 210px; top: -210px; width: 1500px; height: 1500px; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, var(--h) 0%, transparent 62%); }
+.pr-pos { position: absolute; perspective: 2200px; }
+.pr-flip { position: absolute; inset: 0; transform-style: preserve-3d; }
+.pr-cara { position: absolute; inset: 0; border-radius: 36px; overflow: hidden; backface-visibility: hidden;
+  box-shadow: 0 16px 0 rgba(0, 0, 0, 0.18), 0 50px 110px rgba(0, 0, 0, 0.5); }
+.pr-frente { border: 6px solid; background: #111; }
+.pr-frente img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pr-brillo { position: absolute; top: -20%; left: 0; width: 34%; height: 140%; transform: skewX(-18deg);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0) 100%); }
+.pr-dorso { transform: rotateY(180deg); }
+.pr-pat { position: absolute; inset: -30px; display: flex; flex-wrap: wrap; gap: 74px 92px; justify-content: center; align-content: center; transform: rotate(-8deg); }
+.pr-marco { position: absolute; inset: 36px; border: 5px solid; border-radius: 20px; }
+.pr-sello { position: absolute; left: 50%; top: 50%; width: 330px; height: 330px; margin: -165px 0 0 -165px; border-radius: 50%; border: 6px solid;
+  display: grid; place-items: center; box-shadow: 0 0 0 16px rgba(0, 0, 0, 0.12); }
+.pr-ch { position: absolute; left: 960px; top: 540px; display: block; }
+.pr-flash { position: absolute; inset: 0; opacity: 0; background: #fff; }
+
+/* ---------- frase y confeti */
+.es-jugueton .fr-main { font-weight: var(--w-bold); }
+.es-jugueton .fr-main .w { font-weight: inherit; }
+.cf { position: absolute; left: 960px; top: 540px; display: block; }
+
+/* ---------- cierre */
+.cj { transform-box: fill-box; transform-origin: 50% 50%; }
+.es-jugueton .ci-txt { font-weight: 700; }
+
+/* ---------- construcción en modo «línea» */
+.es-jugueton .lg-guide.lg-gr, .es-jugueton .lg-gr, .es-jugueton .lg-gm { display: block; }
+.es-jugueton .lg-ls, .es-jugueton .lg-bsub { stroke-width: calc(2.6px * var(--inv)); stroke-linecap: round; }
+.es-jugueton .lg-gm { stroke: var(--secundario); }
+.es-jugueton .lg-punta { r: calc(5px * var(--inv)); }
+.es-jugueton .lg-ls { stroke-width: calc(2.4px * var(--inv)); }
+.es-jugueton .lg-vh, .es-jugueton .lg-vc { stroke: var(--secundario); }
+.es-jugueton .lg-va0 { stroke: var(--papel, var(--fondo)); stroke-width: calc(9.5px * var(--inv)); stroke-linecap: round; }
+.es-jugueton .lg-va { stroke: var(--primario); stroke-width: calc(6.5px * var(--inv)); stroke-linecap: round; }
+.es-jugueton .lg-vn { stroke: var(--primario); stroke-width: calc(11px * var(--inv)); stroke-linecap: round; }

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420">
+  <g transform="translate(200 130)">
+    <path fill="#ff5a36" fill-rule="evenodd" d="M0-110a110 110 0 1 0 0 220a110 110 0 1 0 0-220zM0-62a62 62 0 1 1 0 124a62 62 0 1 1 0-124z"/>
+    <circle fill="#ffb23f" cx="86" cy="-86" r="26"/>
+  </g>
+  <g fill="#1b1410" transform="translate(40 300) scale(1.6)">
+    <path d="M25 0a25 30 0 1 0 0 60a25 30 0 1 0 0-60zM25 12a13 18 0 1 1 0 36a13 18 0 1 1 0-36z" fill-rule="evenodd"/>
+    <path d="M62 0h22a18 18 0 0 1 6 35l10 25h-13l-9-23h-5v23h-11zM73 11v16h10a8 8 0 0 0 0-16z" fill-rule="evenodd"/>
+    <path d="M110 0h22a16 16 0 0 1 9 29a17 17 0 0 1-8 31h-23zM121 10v14h9a7 7 0 0 0 0-14zM121 34v16h11a8 8 0 0 0 0-16z" fill-rule="evenodd"/>
+    <rect x="152" y="0" width="11" height="60"/>
+    <polygon points="172,0 216,0 216,11 200,11 200,60 189,60 189,11 172,11"/>
+  </g>
+</svg>

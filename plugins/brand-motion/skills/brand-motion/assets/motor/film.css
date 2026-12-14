@@ -1,0 +1,149 @@
+/* brand-motion · estilos del motor (1920x1080).
+   Los colores y las fuentes llegan como variables desde scripts/bmlib/construir.py:
+   --fondo --texto --primario --secundario --suave (+ sus -rgb), --f-tit, --f-txt, --w-*
+   y tres derivados que cuidan el contraste: --hud (rótulos técnicos), --acento (palabra clave), --tenue (texto secundario) */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--fondo); }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--fondo);
+  font-family: var(--f-tit), sans-serif; color: var(--texto); }
+.clip { position: absolute; inset: 0; overflow: hidden; }
+.sc-in, .fill { position: absolute; inset: 0; }
+.sc-in { overflow: hidden; }
+.tr-band { position: absolute; inset: 0; }
+.txt { font-family: var(--f-txt), sans-serif; }
+.glow { position: absolute; inset: 0; opacity: 0;
+  background: radial-gradient(1500px 620px at 50% -10%, rgba(var(--primario-rgb), 0.62), rgba(var(--primario-rgb), 0) 70%); }
+.gridbg { position: absolute; inset: 0; opacity: 0;
+  background-image:
+    linear-gradient(rgba(var(--secundario-rgb), 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--secundario-rgb), 0.07) 1px, transparent 1px);
+  background-size: 96px 96px; background-position: 0 -6px; }
+#grain { position: absolute; inset: 0; z-index: 900; pointer-events: none; opacity: 0.3;
+  background-image: url("media/_gen/grano.png"); background-size: 256px 256px; }
+.mask { overflow: hidden; }
+.stripes { position: absolute; inset: 0; display: flex; opacity: 0; }
+.stripes i { display: block; flex: 1; height: 100%; }
+.tl-p { position: absolute; inset: 0; }
+
+/* ---------- logo: construcción */
+.lg-svg { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; --inv: 0.1; }
+.lg-guide { stroke: var(--primario); stroke-width: calc(1px * var(--inv)); opacity: 0.6; transform-box: fill-box; transform-origin: 50% 50%; }
+.lg-stroke { fill: none; stroke: var(--tinta, var(--texto)); stroke-width: calc(2px * var(--inv)); stroke-linejoin: round; }
+.lg-fill { fill: var(--tinta, var(--texto)); fill-rule: evenodd; }
+.lg-lt, .lg-isofill { transform-box: fill-box; transform-origin: 50% 50%; }
+.lg-an { fill: var(--papel, var(--fondo)); stroke: var(--hud); stroke-width: calc(1.3px * var(--inv)); }
+.lg-hd line { stroke: var(--hud); stroke-width: calc(1px * var(--inv)); }
+.lg-hd circle { fill: var(--hud); }
+.lg-ref { stroke: var(--hud); stroke-width: calc(1px * var(--inv)); stroke-dasharray: calc(5px * var(--inv)) calc(5px * var(--inv)); fill: none; opacity: 0; }
+.lg-arc { stroke: var(--hud); stroke-width: calc(1.2px * var(--inv)); fill: none; }
+.lg-dim { fill: var(--hud); font-family: var(--f-tit), sans-serif; font-weight: var(--w-med); font-size: calc(22px * var(--inv)); letter-spacing: 0.04em; }
+.lg-dimg { opacity: 0; }
+.hud { position: absolute; font-weight: var(--w-med); font-size: 15px; letter-spacing: 0.16em; color: var(--hud); text-transform: uppercase; }
+.hud-tl { left: 96px; top: 76px; }
+.hud-tr { right: 96px; top: 76px; text-align: right; }
+.hud-br { right: 96px; bottom: 76px; text-align: right; font-variant-numeric: tabular-nums; }
+.hud-step { left: 96px; bottom: 76px; opacity: 0; font-size: 17px; color: var(--tinta, var(--texto)); }
+.hud-step b { color: var(--hud); font-weight: var(--w-med); margin-right: 14px; }
+.lg-sg { stroke: rgba(var(--texto-rgb), 0.5); stroke-width: calc(1px * var(--inv)); opacity: 0.34; transform-box: fill-box; transform-origin: 50% 50%; }
+.lg-light { opacity: 0; filter: drop-shadow(0 0 5px rgba(var(--primario-rgb), 0.95)); }
+.lg-cap { fill: var(--secundario); }
+
+/* ---------- paleta */
+.pal { position: absolute; top: 0; height: 1080px; }
+.pal-in { position: absolute; inset: 0; padding: 84px 44px 92px; }
+.pal-role { font-weight: var(--w-med); font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase; display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+.pal-role i { display: block; width: 46px; height: 1px; background: currentColor; opacity: 0.6; }
+.pal-name { position: absolute; left: 44px; right: 20px; bottom: 236px; font-weight: var(--w-med); line-height: 0.98; letter-spacing: -0.02em; }
+.pal-code { position: absolute; left: 44px; bottom: 96px; font-weight: var(--w-med); font-size: 17px; line-height: 1.75; letter-spacing: 0.1em; white-space: nowrap; }
+
+/* ---------- degradado */
+.gr-blob { position: absolute; border-radius: 50%; }
+.gr-b1 { left: 160px; top: 120px; width: 2000px; height: 1150px; }
+.gr-b2 { left: 90px; top: -40px; width: 1500px; height: 900px; }
+.gr-b3 { left: 500px; top: -380px; width: 1250px; height: 820px; }
+.gr-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 440px; background: linear-gradient(to top, var(--fondo) 12%, rgba(var(--fondo-rgb), 0)); }
+.gr-mk { position: absolute; display: flex; align-items: center; gap: 18px; font-size: 34px; font-weight: var(--w-reg); white-space: nowrap; }
+.gr-ring { display: block; width: 44px; height: 44px; border-radius: 50%; border: 2px solid currentColor; }
+.gr-cap { position: absolute; left: 110px; bottom: 92px; width: 600px; font-size: 30px; line-height: 1.3; }
+.gr-fill { position: absolute; left: -640px; top: -1060px; width: 3200px; height: 3200px; border-radius: 50%; }
+
+/* ---------- tipografía */
+.ty-label { position: absolute; left: 110px; top: 84px; font-weight: var(--w-med); font-size: 30px; letter-spacing: 0.01em; }
+.ty-count { position: absolute; right: 110px; top: 90px; font-weight: var(--w-med); font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.85; }
+.ty-aa-m { position: absolute; left: 96px; top: 196px; height: 640px; width: 930px; }
+.ty-aa { font-size: 600px; line-height: 640px; letter-spacing: -0.04em; white-space: nowrap; }
+.ty-name-m { position: absolute; left: 1070px; top: 238px; height: 92px; width: 780px; }
+.ty-name { line-height: 92px; letter-spacing: -0.02em; white-space: nowrap; }
+.ty-row { position: absolute; left: 1070px; width: 700px; height: 62px; }
+.ty-row .mask { height: 54px; }
+.ty-w { font-size: 40px; line-height: 54px; white-space: nowrap; }
+.ty-rule { position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; background: currentColor; opacity: 0.55; }
+.ty-par { position: absolute; left: 110px; bottom: 96px; width: 780px; font-size: 28px; line-height: 1.35; opacity: 0.92; }
+
+/* ---------- ventanas (fotos dentro del isotipo) */
+.ve-svg { position: absolute; overflow: visible; }
+.ve-line-m { position: absolute; left: 1330px; width: 560px; }
+.ve-line { letter-spacing: -0.02em; font-weight: var(--w-bold); white-space: nowrap; }
+.ve-line.light { font-weight: var(--w-light); }
+.ve-cap { position: absolute; left: 1334px; width: 500px; font-size: 28px; line-height: 1.35; color: var(--tenue); }
+
+/* ---------- aplicaciones */
+.shot-img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+video.clip { object-fit: cover; left: 0; top: 0; width: 1920px; height: 1080px; }
+.to-scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(var(--fondo-rgb), 0.72) 0%, rgba(var(--fondo-rgb), 0) 58%); }
+.to-m { position: absolute; left: 110px; width: 1000px; }
+.to-t { letter-spacing: -0.02em; font-weight: var(--w-light); white-space: nowrap; }
+.to-t b { font-weight: var(--w-semi); }
+.sx-l { position: absolute; left: 0; top: 0; width: 864px; height: 1080px; overflow: hidden; }
+.sx-r { position: absolute; right: 0; top: 0; width: 864px; height: 1080px; overflow: hidden; }
+.sx-l img, .sx-r img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sx-iso { position: absolute; left: 864px; top: 0; width: 192px; height: 1080px; display: grid; place-items: center; }
+.sx-iso svg { width: 112px; max-height: 300px; overflow: visible; }
+.card { position: absolute; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); }
+.card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- frase */
+.fr-main { position: absolute; left: 0; width: 1920px; text-align: center; font-weight: var(--w-light); letter-spacing: -0.03em; white-space: nowrap; }
+.fr-main .w { display: inline-block; margin: 0 0.12em; }
+.fr-main .w.k { font-weight: var(--w-semi); color: var(--acento); }
+.fr-sub { position: absolute; left: 260px; width: 1400px; text-align: center; font-size: 34px; line-height: 1.3; color: var(--tenue); }
+
+/* ---------- cierre */
+.ci-svg { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+.ci-txt { position: absolute; left: 0; width: 1920px; text-align: center; font-size: 30px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tenue); }
+.ci-fade { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 950; }
+.ve-bar, .ci-bar { transform-box: fill-box; transform-origin: 50% 50%; }
+
+/* ---------- fondos de puntos y fichas (los usan las personalidades y la firma «tablero») */
+.dots { background-size: 96px 96px; }
+.tb { position: absolute; }
+.lg-bg2 { overflow: hidden; }
+
+/* ---------- versiones del logo */
+.vs-celda { position: absolute; border: 2px solid; border-radius: 26px; }
+.vs-celda svg { position: absolute; overflow: visible; }
+.vs-p { transform-box: fill-box; transform-origin: 50% 50%; }
+.vs-nom { position: absolute; left: 24px; top: 18px; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.75; white-space: nowrap; }
+
+/* ---------- construcción en modo «línea»: retícula de logo y punta del trazo */
+.lg-gr { stroke: var(--reja, rgba(128, 128, 128, 0.25)); stroke-width: calc(1px * var(--inv)); }
+.lg-gm { stroke: var(--hud); stroke-width: calc(1.3px * var(--inv)); opacity: 0; }
+.lg-ls { stroke-width: calc(2px * var(--inv)); }
+.lg-punta { r: calc(4.5px * var(--inv)); fill: var(--primario); opacity: 0; }
+
+/* vectores del modo «línea»: manejadores de la curva en curso, anclas y ancla recién puesta (puntos hechos con trazo) */
+.lg-vec path { fill: none; }
+.lg-vh { stroke: var(--hud); stroke-width: calc(1.4px * var(--inv)); }
+.lg-vc { stroke: var(--hud); stroke-width: calc(5px * var(--inv)); stroke-linecap: round; }
+.lg-va0 { stroke: var(--hud); stroke-width: calc(7.5px * var(--inv)); stroke-linecap: square; }
+.lg-va { stroke: var(--papel, var(--fondo)); stroke-width: calc(4.8px * var(--inv)); stroke-linecap: square; }
+.lg-vn { stroke: var(--primario); stroke-width: calc(9px * var(--inv)); stroke-linecap: square; }
+
+/* ---------- lámina: mosaico de marca que se despliega pieza por pieza */
+.lm-mesa { position: absolute; inset: 0; perspective: 2400px; }
+.lm { position: absolute; }
+.lm-cara { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; }
+.lm-c { position: absolute; inset: 0; display: grid; place-items: center; }
+.lm-c svg { display: block; overflow: visible; }
+.lm-p { transform-box: fill-box; transform-origin: 50% 50%; }
+.lm-img { position: absolute; max-width: none; display: block; }

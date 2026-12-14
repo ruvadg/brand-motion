@@ -1,0 +1,8 @@
+interface:
+  display_name: "Brand Motion"
+  short_description: "Videos de identidad de marca en motion graphics a partir del logo SVG, la paleta y los mockups"
+  brand_color: "#2457FF"
+  default_prompt: "Crea un brand motion con el logo, la paleta, las tipografías y las imágenes de esta marca."
+
+policy:
+  allow_implicit_invocation: true

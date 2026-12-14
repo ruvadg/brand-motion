@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "brand-motion",
+  "version": "1.1.0",
+  "description": "Crea videos de identidad de marca en motion graphics (logo que se construye con vectores, paleta, tipografía, mockups y cierre) para cualquier marca, con instalador incluido.",
+  "author": {
+    "name": "Ruva Estudio"
+  },
+  "keywords": [
+    "brand",
+    "motion-graphics",
+    "video",
+    "logo",
+    "hyperframes",
+    "branding"
+  ]
+}
